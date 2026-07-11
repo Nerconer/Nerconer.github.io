@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profile } from '../data/profile';
+---
+
+<Layout title="David Solà">
+	<div class="mt-6 mb-auto flex w-full max-w-2xl flex-col items-center gap-12 sm:mt-16">
+		<div class="flex flex-col items-center gap-4 text-center">
+			<h1 class="text-2xl font-black">about me</h1>
+			<nav class="flex gap-4 font-medium select-none">
+				<a href="/" class="hover:underline">home</a>
+				<a href="/projects" class="hover:underline">projects</a>
+				<a href="/blog" class="hover:underline">blog</a>
+			</nav>
+		</div>
+		<div class="text-lg leading-loose">
+			<p class="mb-8 text-pretty">
+				I'm a curious person who enjoys learning a bit of everything. There's always something
+				new worth understanding.
+			</p>
+			<p class="mb-8 text-pretty">
+				I work at <a href={profile.companyUrl} class="hover:underline">{profile.company}</a>
+				{' in '}{profile.location}. Previously at{' '}
+				<a href={profile.previousCompanyUrl} class="hover:underline">{profile.previousCompany}</a>,
+				where I built ML-powered chatbots and banking applications.
+			</p>
+			<p class="mb-8 text-pretty">
+				I'm also a firm believer that for the mind to perform, the body has to keep up. That's
+				why, outside of work, I'm passionate about:
+			</p>
+			<ul class="space-y-2">
+				<li>🔧 tinkering at home - exploring new technologies, what they can unlock and the integrations they make possible</li>
+				<li>🏃 sports - the best way I know to disconnect and push myself</li>
+				<li>🥗 nutrition & health - understanding what fuels the body and keeps it going</li>
+			</ul>
+		</div>
+	</div>
+</Layout>

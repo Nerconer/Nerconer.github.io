@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+    --color-navy: #1a4775;
+    --color-ice: #d1e3f2;
+
+    --animate-blink: blink 1s infinite;
+
+    @keyframes blink {
+        0%,
+        49% {
+            opacity: 1;
+        }
+        50%,
+        100% {
+            opacity: 0;
+        }
+    }
+}
+
+@layer base {
+    a:hover {
+        text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-blink {
+            animation: none;
+        }
+    }
+
+    .prose {
+        --tw-prose-body: var(--color-navy);
+        --tw-prose-headings: var(--color-navy);
+        --tw-prose-links: var(--color-navy);
+        --tw-prose-bold: var(--color-navy);
+        --tw-prose-quotes: var(--color-navy);
+        --tw-prose-code: var(--color-navy);
+        --tw-prose-bullets: var(--color-ice);
+        --tw-prose-counters: var(--color-navy);
+        --tw-prose-quote-borders: var(--color-ice);
+        --tw-prose-hr: var(--color-ice);
+    }
+}

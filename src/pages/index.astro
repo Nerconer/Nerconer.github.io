@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { profile } from '../data/profile';
+
+const personSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: profile.name,
+	jobTitle: profile.jobTitle,
+	worksFor: { '@type': 'Organization', name: profile.company },
+	address: { '@type': 'PostalAddress', addressLocality: profile.location },
+	alumniOf: profile.university,
+	description: profile.tagline,
+	url: Astro.site?.href,
+	image: Astro.site ? new URL('/profile.jpg', Astro.site).href : undefined,
+	sameAs: [profile.linkedin, profile.github],
+};
+---
+
+<Layout>
+	<script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
+	<div class="my-auto flex flex-col items-center gap-6 text-center">
+		<img
+			src="/profile.jpg"
+			alt={profile.name}
+			width="128"
+			height="128"
+			class="h-32 w-32 rounded-full object-cover object-top"
+		/>
+		<h1 class="text-4xl font-black">
+			david <span id="typed" class="text-ice"></span><span
+				id="cursor"
+				class="font-bold text-ice animate-blink">|</span
+			>
+		</h1>
+		<p class="text-lg">{profile.tagline}</p>
+		<div class="flex flex-col gap-1">
+			<p>
+				<a href={profile.companyUrl} class="hover:underline">{profile.company}</a> · {profile.location}
+			</p>
+			<p>
+				{profile.degree} · {profile.masters} @
+				<a href={profile.universityUrl} class="hover:underline">{profile.universityShort}</a>
+			</p>
+		</div>
+		<SocialLinks />
+		<nav class="flex gap-4 font-medium select-none">
+			<span class="text-ice">home</span>
+			<a href="/about" class="hover:underline">about me</a>
+			<a href="/projects" class="hover:underline">projects</a>
+			<a href="/blog" class="hover:underline">blog</a>
+		</nav>
+	</div>
+</Layout>
+
+<script>
+	const word = 'solà';
+	const el = document.getElementById('typed')!;
+	const typeSpeed = 60;
+	const backSpeed = 40;
+	const backDelay = 5000;
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	async function wait(ms: number) {
+		return new Promise((r) => setTimeout(r, ms));
+	}
+
+	async function loop() {
+		if (reducedMotion) {
+			el.textContent = word;
+			return;
+		}
+		while (true) {
+			for (let n = 1; n <= word.length; n++) {
+				el.textContent = word.slice(0, n);
+				await wait(typeSpeed);
+			}
+			await wait(backDelay);
+			for (let n = word.length - 1; n >= 0; n--) {
+				el.textContent = word.slice(0, n);
+				await wait(backSpeed);
+			}
+		}
+	}
+
+	loop();
+</script>

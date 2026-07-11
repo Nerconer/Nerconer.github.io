@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const projects = [
+	{
+		name: 'tracky',
+		url: 'https://github.com/Nerconer/tracky',
+		description: 'A simple CLI tool to track recurring personal events, built with Go.',
+	},
+	{
+		name: 'e-voting system',
+		url: null,
+		description: "Master's thesis: authentication for a digital voting system.",
+	},
+	{
+		name: 'pluviograph',
+		url: 'https://github.com/Nerconer/pluviograph',
+		description:
+			"Bachelor's thesis: an Arduino-based electronic pluviograph with live data visualization.",
+	},
+	{
+		name: 'sorting visualizer',
+		url: 'https://github.com/Nerconer/Sorting-Visualizer',
+		description: 'Classic sorting algorithms, visualized in the browser.',
+	},
+	{
+		name: 'maze generator',
+		url: 'https://github.com/Nerconer/maze-generator',
+		description: 'Procedural maze generation built with p5.js.',
+	},
+	{
+		name: '3D Pacman',
+		url: 'https://github.com/Nerconer/PACMAN3D',
+		description: 'A 3D remake of the arcade classic, built with Unity.',
+	},
+	{
+		name: 'R-Type',
+		url: 'https://github.com/Nerconer/R-Type',
+		description: 'A recreation of the classic arcade game in C++ and OpenGL.',
+	},
+];
+---
+
+<Layout title="Projects · David Solà">
+	<div class="mt-6 mb-auto flex w-full max-w-2xl flex-col items-center gap-12 sm:mt-16">
+		<div class="flex flex-col items-center gap-4 text-center">
+			<h1 class="text-2xl font-black">projects</h1>
+			<nav class="flex gap-4 font-medium select-none">
+				<a href="/" class="hover:underline">home</a>
+				<a href="/about" class="hover:underline">about me</a>
+				<a href="/blog" class="hover:underline">blog</a>
+			</nav>
+		</div>
+		<ul class="w-full space-y-6 text-lg">
+			{
+				projects.map((project) => (
+					<li>
+						{project.url ? (
+							<a href={project.url} target="_blank" rel="noopener" class="font-medium hover:underline">
+								{project.name}
+							</a>
+						) : (
+							<span class="font-medium">{project.name}</span>
+						)}
+						<p class="text-navy/70">{project.description}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</Layout>
